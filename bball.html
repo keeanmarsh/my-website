@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basketball Pickup Run</title>
+    <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body>
+    <main class="cabinet basketball-page arcade-page">
+        <header class="topbar">
+            <a class="back-link" href="fromscratch.html">← BACK TO MY BASKETBALL PAGE</a>
+            <span class="game-mark"><b>HOOPS</b> PICKUP RUN</span>
+            <span class="top-note"><i class="led"></i> 90s ARCADE MODE</span>
+        </header>
+
+        <section class="pickup-section" id="pickup" aria-labelledby="pickup-title">
+            <div class="pickup-heading">
+                <p class="eyebrow">YOUR TURN ON THE COURT</p>
+                <h1 id="pickup-title">PICKUP <em>RUN.</em></h1>
+                <p>Choose a squad and trade possessions with the rival team. Move your player, use M to pass to your teammate, and press Space to shoot, steal, or time a block on defense.</p>
+            </div>
+
+            <div class="game-shell">
+                <div class="scoreboard">
+                    <div class="team-score"><span class="team-chip" id="homeChip">?</span><div><small>YOUR SQUAD</small><strong id="homeName">HOME</strong></div><strong class="visible-score" id="homeScore">00</strong></div>
+                    <div class="game-info"><b id="clock">1:30</b><i></i><span id="playText">FIRST TO 21 OR THE BUZZER</span></div>
+                    <div class="team-score away-score"><div><small>RIVALS</small><strong id="awayName">AWAY</strong></div><strong class="visible-score" id="awayScore">00</strong><span class="team-chip away-chip" id="awayChip">?</span></div>
+                </div>
+                <div class="court-wrap">
+                    <canvas id="court" width="1920" height="1040" aria-label="Side-view animated basketball arcade court"></canvas>
+                    <div class="court-shade"></div>
+                    <div class="team-picker" id="teamPicker">
+                        <div class="picker-card">
+                            <p class="eyebrow">PICK YOUR COLORS</p>
+                            <h2>WHO'S <em>RUNNING?</em></h2>
+                            <p class="picker-copy">Pick a squad, then take it to the rack.</p>
+                            <div class="team-options" id="teamOptions"></div>
+                            <button class="start-button" id="startGame" type="button" disabled>SELECT A TEAM <span>→</span></button>
+                        </div>
+                    </div>
+                    <div class="game-overlay hidden" id="gameOverlay">
+                        <strong id="overlayTitle"></strong>
+                        <span id="overlayText"></span>
+                        <button id="continueGame" type="button"></button>
+                    </div>
+                    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+                </div>
+                <div class="court-footer"><div><i class="possession-dot"></i><span id="possessionText">PICK A SQUAD TO TIP OFF</span></div><span>SHOOTOUT · 90 SECONDS</span></div>
+            </div>
+
+            <div class="below-game">
+                <div class="controls-card">
+                    <div class="section-label">CONTROLS <span>GET TO WORK</span></div>
+                    <div class="controls-grid">
+                        <div class="control-item"><span class="arrows"><span><kbd>W</kbd></span><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></span><div><b>MOVE</b><small>WASD or arrow keys · Move your player</small></div></div>
+                        <div class="control-item"><kbd>M</kbd><div><b>PASS</b><small>M · Pass to or from your teammate</small></div></div>
+                        <div class="control-item"><kbd>SPACE</kbd><div><b>SHOOT / STEAL / BLOCK</b><small>Space · Shoot on offense; steal or time a block on defense</small></div></div>
+                        <div class="control-item"><kbd>SHIFT</kbd><div><b>SPRINT</b><small>Hold Shift · Sprint and use stamina</small></div></div>
+                    </div>
+                    <div class="touch-controls" aria-label="Touch game controls">
+                        <div class="dpad"><button type="button" data-key="w" aria-label="Move up">↑</button><div><button type="button" data-key="a" aria-label="Move left">←</button><button type="button" data-key="s" aria-label="Move down">↓</button><button type="button" data-key="d" aria-label="Move right">→</button></div></div>
+                        <button class="touch-action pass-action" type="button" data-key="m">PASS</button>
+                        <button class="touch-action" type="button" data-key="Space">SHOOT / DEFEND</button>
+                        <button class="touch-action sprint" type="button" data-key="Shift">SPRINT</button>
+                    </div>
+                </div>
+                <div class="stats-card">
+                    <div class="section-label">BOX SCORE <span>LIVE</span></div>
+                    <div class="stat-row"><span>YOUR POINTS</span><b id="yourPoints">00</b></div>
+                    <div class="stat-row"><span>RIVAL POINTS</span><b id="rivalPoints">00</b></div>
+                    <div class="stat-row"><span>STAMINA</span><span class="stamina"><i id="staminaFill"></i></span></div>
+                </div>
+            </div>
+            <button class="new-match-button" id="newMatch" type="button">CHOOSE A DIFFERENT SQUAD ↗</button>
+        </section>
+
+        <footer class="footer"><span>BUILT AROUND THE GAME</span><a href="fromscratch.html">BACK TO MY STORY ↑</a></footer>
+    </main>
+    <script src="js/bball.js"></script>
+</body>
+</html>
